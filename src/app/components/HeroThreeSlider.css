@@ -1,0 +1,498 @@
+/* ==============================================================================
+   NEOS7 GOLD — LUXURY 3D HERO THREE.JS CAROUSEL SLIDER
+   Scoped strictly to hero slider area (No full-page canvas, zero scroll hijacking)
+   Color palette matches: #211406 (Warm Espresso) & #d4af37 (Gold)
+============================================================================== */
+
+.hero-three-slider-container {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  min-height: 600px;
+  max-height: 820px;
+  overflow: hidden;
+  background-color: #211406;
+  background:
+    radial-gradient(
+      circle at 65% 45%,
+      rgba(212, 175, 55, 0.16) 0%,
+      rgba(33, 20, 6, 0.75) 50%,
+      #070707 100%
+    ),
+    #211406;
+  color: #f5f1e8;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .hero-three-slider-container {
+    height: auto;
+    min-height: 640px;
+    padding-bottom: 60px;
+  }
+}
+
+/* 3D Interactive Canvas Area */
+.hero-3d-canvas-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: grab;
+  touch-action: none;
+}
+
+.hero-3d-canvas-wrapper:active {
+  cursor: grabbing;
+}
+
+.hero-3d-canvas-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  outline: none;
+}
+
+/* Ambient Radial Glow & Background Highlights */
+.hero-slider-ambient-glow {
+  position: absolute;
+  top: 15%;
+  right: 15%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 230, 160, 0.12) 0%,
+    rgba(212, 175, 55, 0.05) 45%,
+    transparent 70%
+  );
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: 1;
+  animation: ambientFloat 8s ease-in-out infinite alternate;
+}
+
+@keyframes ambientFloat {
+  0% { transform: scale(0.9) translate(0, 0); }
+  100% { transform: scale(1.1) translate(-20px, 15px); }
+}
+
+/* Content Container & Slide Overlay */
+.hero-slider-content-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .hero-slider-content-overlay {
+    padding: 2rem 1.25rem 0;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 580px;
+  }
+}
+
+/* Slide Typography & Information */
+.hero-slide-info {
+  max-width: 540px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-slide-info.entering {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero-slide-info.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Eyebrow badge */
+.hero-slide-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  width: fit-content;
+  border-radius: 9999px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #d4af37;
+  backdrop-filter: blur(8px);
+}
+
+.hero-slide-eyebrow .sparkle {
+  color: #fff1a8;
+  font-size: 0.85rem;
+}
+
+/* Title */
+.hero-slide-title {
+  font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.hero-slide-title .gold-accent {
+  background: linear-gradient(135deg, #fff1a8 0%, #d4af37 60%, #aa8420 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Description */
+.hero-slide-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  font-weight: 300;
+  max-width: 480px;
+}
+
+/* Metadata Tag Badge */
+.hero-slide-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hero-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fce79f;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+/* Action Buttons */
+.hero-slide-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(135deg, #e8cf75 0%, #d4af37 50%, #9e7d23 100%);
+  color: #070707;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1.75rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.25);
+  transition: all 0.25s ease;
+}
+
+.hero-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.4);
+}
+
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #f1f5f9;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.85rem 1.4rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.hero-btn-secondary:hover {
+  border-color: #d4af37;
+  color: #fff1a8;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+/* Floating 3D Interaction Hint */
+.hero-3d-hint {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  background: rgba(11, 15, 25, 0.7);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #d4af37;
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.hero-3d-hint svg {
+  animation: spinSlow 6s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Metal / Material Selector Pill */
+.hero-material-selector {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: rgba(11, 15, 25, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 9999px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+
+.hero-material-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  padding-left: 0.4rem;
+  padding-right: 0.2rem;
+}
+
+.hero-material-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hero-material-btn:hover {
+  color: #ffffff;
+}
+
+.hero-material-btn.active {
+  background: rgba(212, 175, 55, 0.2);
+  border-color: #d4af37;
+  color: #fff1a8;
+}
+
+.material-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.swatch-yellow {
+  background: radial-gradient(circle, #fde047 0%, #ca8a04 100%);
+}
+
+.swatch-rose {
+  background: radial-gradient(circle, #fda4af 0%, #e11d48 100%);
+}
+
+.swatch-white {
+  background: radial-gradient(circle, #f8fafc 0%, #94a3b8 100%);
+}
+
+/* Slider Bottom Bar: Pagination Dots & Navigation Arrows */
+.hero-slider-bottom-bar {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .hero-slider-bottom-bar {
+    left: 1.25rem;
+    bottom: 1.25rem;
+  }
+  .hero-material-selector {
+    right: 1.25rem;
+    bottom: 1.25rem;
+    padding: 0.25rem 0.4rem;
+  }
+  .hero-material-label {
+    display: none;
+  }
+}
+
+/* Navigation Arrow Buttons */
+.hero-nav-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-arrow-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  background: rgba(11, 15, 25, 0.7);
+  color: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.hero-arrow-btn:hover {
+  background: rgba(212, 175, 55, 0.25);
+  border-color: #d4af37;
+  color: #fff1a8;
+  transform: scale(1.05);
+}
+
+/* Pagination Indicators */
+.hero-pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.hero-dot-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.hero-dot-pill {
+  width: 28px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.hero-dot-btn.active .hero-dot-pill {
+  width: 48px;
+  background: rgba(212, 175, 55, 0.35);
+}
+
+.hero-dot-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: #d4af37;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+}
+
+.hero-dot-btn.active .hero-dot-progress {
+  animation: progressFill 6s linear forwards;
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.hero-dot-num {
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: monospace;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.hero-dot-btn.active .hero-dot-num {
+  color: #fff1a8;
+}
+
+/* Luxury Skeleton Loader */
+.hero-3d-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #211406;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: #d4af37;
+  transition: opacity 0.6s ease;
+}
+
+.hero-3d-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-3d-spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(212, 175, 55, 0.2);
+  border-top-color: #d4af37;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,623 @@
+/* ==============================================================================
+   NEOS7 LUXURY HERO SLIDER — 2-PART SPLIT ARCHITECTURE
+   Part 1: Left Visual Product/Model Showcase (Marked Area)
+   Part 2: Right Couture Typography Cluster (Crown + Haute Joaillerie Info)
+   ============================================================================== */
+
+.luxury-hero-slider-section {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  min-height: 600px;
+  max-height: 840px;
+  overflow: hidden;
+  background-color: #070707;
+  user-select: none;
+}
+
+/* Three.js Shining Stars Canvas Layer */
+.luxury-stars-canvas-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 820px) {
+  .luxury-hero-slider-section {
+    height: 370px;
+    min-height: 340px;
+    max-height: 400px;
+  }
+}
+
+/* Viewport & Absolute Slides */
+.luxury-slider-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.luxury-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1;
+}
+
+.luxury-slide.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+/* ==============================================================================
+   2-PART SPLIT LAYOUT (Part 1: Left Image | Part 2: Right Content)
+   ============================================================================== */
+.luxury-split-slide {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+}
+
+/* Reverses position if admin sets text position to Left */
+.luxury-split-slide.align-left {
+  flex-direction: row-reverse;
+}
+
+/* PART 1: VISUAL SHOWCASE HALF (Left Side - Reduced size with padding top-bottom, left-right) */
+.luxury-split-image-half {
+  width: 52%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 3vw 3.5rem 5vw;
+  /* Top-bottom & left-right padding */
+  box-sizing: border-box;
+  background-color: transparent;
+  overflow: hidden;
+}
+
+.luxury-image-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 580px;
+  max-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px;
+  overflow: visible;
+  perspective: 1200px;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, rgba(14, 11, 7, 0.25) 65%, transparent 100%);
+}
+
+.luxury-slide-picture {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform:
+    rotateY(var(--img-rot-y, 0deg)) rotateX(var(--img-rot-x, 0deg));
+  will-change: transform;
+}
+
+.luxury-slide-img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  /* Preserves entire jewelry piece without edge cropping */
+  object-position: center;
+  mix-blend-mode: lighten;
+  backface-visibility: visible;
+  filter: drop-shadow(0 20px 45px rgba(0, 0, 0, 0.85));
+}
+
+/* Soft cinematic edge blend: Seamlessly fades image into the dark right half */
+.luxury-image-edge-blend {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right,
+      transparent 0%,
+      transparent 75%,
+      rgba(7, 7, 7, 0.35) 90%,
+      rgba(7, 7, 7, 0.75) 100%);
+  pointer-events: none;
+}
+
+.luxury-split-slide.align-left .luxury-image-edge-blend {
+  background:
+    linear-gradient(to left,
+      transparent 0%,
+      transparent 75%,
+      rgba(7, 7, 7, 0.35) 90%,
+      rgba(7, 7, 7, 0.75) 100%);
+}
+
+/* PART 2: COUTURE CONTENT HALF (Right Side) */
+.luxury-split-content-half {
+  width: 47%;
+  height: 100%;
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 5vw 2.5rem 2vw;
+  box-sizing: border-box;
+  background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 68%);
+}
+
+.luxury-split-slide.align-left .luxury-split-content-half {
+  padding: 2.5rem 2vw 2.5rem 5vw;
+}
+
+/* Typography Cluster */
+.luxury-screen2-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 540px;
+  transform: translateY(22px);
+  opacity: 0;
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+}
+
+.luxury-slide.active .luxury-screen2-cluster {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Royal Crown Crest Emblem matching Screen 2 */
+.luxury-crown-wrapper {
+  margin-bottom: 0.9rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.luxury-crown-svg {
+  display: block;
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 6px 20px rgba(212, 175, 55, 0.55));
+}
+
+.luxury-crown-svg:hover {
+  transform: scale(1.08);
+}
+
+@media (max-width: 768px) {
+  .luxury-crown-svg {
+    width: 66px;
+    height: 50px;
+  }
+}
+
+/* Brand Line — e.g. "NEOS7 GOLD" */
+.luxury-brand-title {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  font-size: 1.85rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+  background: linear-gradient(135deg, #FFF6D1 0%, #E8C166 45%, #C29329 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(212, 175, 55, 0.35));
+}
+
+@media (max-width: 1024px) {
+  .luxury-brand-title {
+    font-size: 1.5rem;
+    letter-spacing: 0.22em;
+  }
+}
+
+@media (max-width: 768px) {
+  .luxury-brand-title {
+    font-size: 1.25rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Main Collection Title — e.g. "Adhyantara" or "Architectural Diamond Radiance" */
+.luxury-adhyantara-heading {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: 3.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.015em;
+  color: #FFFFFF;
+  margin: 0 0 0.85rem 0;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  text-shadow:
+    0 4px 30px rgba(0, 0, 0, 0.95),
+    0 0 45px rgba(212, 175, 55, 0.3);
+}
+
+.heading-sparkle {
+  font-size: 1.8rem;
+  color: #FFF2A8;
+  line-height: 1;
+  text-shadow: 0 0 16px rgba(255, 215, 0, 0.8);
+  transform: translateY(-4px);
+}
+
+@media (max-width: 1200px) {
+  .luxury-adhyantara-heading {
+    font-size: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .luxury-adhyantara-heading {
+    font-size: 2.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .heading-sparkle {
+    font-size: 1.3rem;
+  }
+}
+
+/* Poetic Cosmic Subtitle — e.g. "A cosmic wonder" */
+.luxury-cosmic-subtitle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #EBD9B8;
+  margin: 0 0 2rem 0;
+  letter-spacing: 0.03em;
+  text-shadow:
+    0 2px 18px rgba(0, 0, 0, 0.9),
+    0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+@media (max-width: 1200px) {
+  .luxury-cosmic-subtitle {
+    font-size: 1.35rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .luxury-cosmic-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Capsule Glowing Button Container */
+.luxury-cta-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+}
+
+/* The Exact Screen 2 Capsule Glowing Button ("EXPLORE NOW" / "DISCOVER SOLITAIRES") */
+.luxury-capsule-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 46px;
+  border-radius: 9999px;
+  background: rgba(16, 12, 8, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(230, 196, 118, 0.85);
+  color: #FFFFFF !important;
+  text-decoration: none;
+  overflow: visible;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    0 0 25px rgba(212, 175, 55, 0.35),
+    inset 0 1px 1px rgba(255, 248, 205, 0.55),
+    0 10px 30px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+.luxury-capsule-btn .btn-text {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease;
+}
+
+/* Glowing bottom spotlight flare bar under button */
+.btn-ambient-glow {
+  position: absolute;
+  bottom: -4px;
+  left: 20%;
+  right: 20%;
+  height: 8px;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 226, 133, 0.9) 0%, rgba(212, 175, 55, 0.5) 45%, transparent 80%);
+  filter: blur(3px);
+  pointer-events: none;
+  transition: all 0.4s ease;
+}
+
+.luxury-capsule-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: rgba(30, 23, 15, 0.65);
+  border-color: #FFF0AB;
+  box-shadow:
+    0 0 35px rgba(212, 175, 55, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    0 14px 40px rgba(0, 0, 0, 0.85);
+}
+
+.luxury-capsule-btn:hover .btn-ambient-glow {
+  bottom: -6px;
+  left: 10%;
+  right: 10%;
+  height: 12px;
+  filter: blur(4px);
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 235, 160, 1) 0%, rgba(212, 175, 55, 0.7) 50%, transparent 85%);
+}
+
+.luxury-capsule-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
+/* Star Sparkle Accent beside button */
+.btn-star-sparkle {
+  font-size: 1.4rem;
+  color: #FFE699;
+  text-shadow:
+    0 0 12px rgba(255, 215, 0, 0.9),
+    0 0 24px rgba(212, 175, 55, 0.6);
+  animation: pulseSparkle 3s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes pulseSparkle {
+  0% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: scale(1.2) rotate(15deg);
+    opacity: 1;
+  }
+}
+
+/* Sleek Floating Arrow Controls */
+.luxury-slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(12, 9, 6, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #FFF2A8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+
+.luxury-slider-arrow:hover {
+  background: rgba(212, 175, 55, 0.22);
+  border-color: #E8C166;
+  color: #FFFFFF;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.45);
+}
+
+.luxury-slider-arrow.prev {
+  left: 24px;
+}
+
+.luxury-slider-arrow.next {
+  right: 24px;
+}
+
+@media (max-width: 768px) {
+  .luxury-slider-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .luxury-slider-arrow.prev {
+    left: 10px;
+  }
+
+  .luxury-slider-arrow.next {
+    right: 10px;
+  }
+}
+
+/* Minimal Bottom Pagination Progress Bar */
+.luxury-slider-pagination {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.luxury-pagination-pill {
+  width: 22px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-pagination-pill.active {
+  width: 52px;
+  background: linear-gradient(90deg, #D4AF37 0%, #FFF1A8 100%);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.75);
+}
+
+.luxury-pagination-pill:hover {
+  background: rgba(212, 175, 55, 0.55);
+}
+
+/* Responsive Side-by-Side Split Layout for Tablets & Mobile */
+@media (max-width: 820px) {
+  .luxury-split-slide {
+    flex-direction: row;
+  }
+
+  .luxury-split-slide.align-left {
+    flex-direction: row-reverse;
+  }
+
+  .luxury-split-image-half {
+    width: 44%;
+    height: 100%;
+    padding: 0.75rem 0.25rem 1.75rem 0.75rem;
+  }
+
+  .luxury-split-slide.align-left .luxury-split-image-half {
+    padding: 0.75rem 0.75rem 1.75rem 0.25rem;
+  }
+
+  .luxury-image-viewport {
+    max-height: 270px;
+    border-radius: 16px;
+  }
+
+  .luxury-slide-img {
+    max-width: 92%;
+    max-height: 92%;
+  }
+
+  .luxury-split-content-half {
+    width: 56%;
+    height: 100%;
+    padding: 0.75rem 0.85rem 2.25rem 0.25rem;
+  }
+
+  .luxury-split-slide.align-left .luxury-split-content-half {
+    padding: 0.75rem 0.25rem 2.25rem 0.85rem;
+  }
+
+  .luxury-crown-wrapper {
+    margin-bottom: 0.35rem;
+  }
+
+  .luxury-crown-svg {
+    width: 42px;
+    height: 32px;
+  }
+
+  .luxury-brand-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.25rem;
+  }
+
+  .luxury-adhyantara-heading {
+    font-size: 1.35rem;
+    gap: 0.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .heading-sparkle {
+    font-size: 0.9rem;
+    transform: translateY(-2px);
+  }
+
+  .luxury-cosmic-subtitle {
+    font-size: 0.78rem;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+
+  .luxury-cta-container {
+    gap: 6px;
+  }
+
+  .luxury-capsule-btn {
+    padding: 8px 18px;
+  }
+
+  .luxury-capsule-btn .btn-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+  }
+
+  .btn-star-sparkle {
+    font-size: 0.9rem;
+  }
+
+  .luxury-slider-arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .luxury-slider-arrow.prev {
+    left: 6px;
+  }
+
+  .luxury-slider-arrow.next {
+    right: 6px;
+  }
+
+  .luxury-slider-pagination {
+    bottom: 10px;
+    gap: 6px;
+  }
+
+  .luxury-pagination-pill {
+    width: 16px;
+    height: 3px;
+  }
+
+  .luxury-pagination-pill.active {
+    width: 36px;
+  }
+}

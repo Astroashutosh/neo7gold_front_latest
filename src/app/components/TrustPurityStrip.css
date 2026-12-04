@@ -1,0 +1,88 @@
+/* =========================================================
+   TRUST & PURITY HALLMARKS STRIP (LUXURY OBSIDIAN & GOLD)
+   ========================================================= */
+
+.trust-purity-section {
+  padding: 56px 24px;
+  background: linear-gradient(180deg, #090d16 0%, #07090e 100%);
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.trust-purity-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 992px) {
+  .trust-purity-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 540px) {
+  .trust-purity-section {
+    padding: 40px 16px;
+  }
+
+  .trust-purity-container {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.trust-feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(16, 20, 32, 0.72), rgba(10, 13, 22, 0.9));
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.trust-feature-card:hover {
+  border-color: rgba(212, 175, 55, 0.42);
+  transform: translateY(-2px);
+}
+
+.trust-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(212, 175, 55, 0.05));
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f3de8a;
+  flex-shrink: 0;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.trust-text-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.trust-title {
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.trust-desc {
+  color: rgba(240, 235, 224, 0.65);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
